@@ -1,29 +1,14 @@
 /* Service worker de Aguacates. Se genera con tools/build.mjs (no editar publicar/sw.js a mano). */
-const CACHE = 'aguacates-c9d016f71c';
+const CACHE = 'aguacates-5b4d7128d4';
 const FILES = [
   "./",
+  "./app.js",
   "./icons/apple-touch-icon.png",
   "./icons/favicon-32.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
   "./index.html",
-  "./js/core/backup.js",
-  "./js/core/csv.js",
-  "./js/core/migrate.js",
-  "./js/core/repo.js",
-  "./js/core/types.js",
-  "./js/domain/dates.js",
-  "./js/domain/money.js",
-  "./js/domain/status.js",
-  "./js/domain/text.js",
-  "./js/main.js",
-  "./js/storage/idb.js",
-  "./js/storage/memory.js",
-  "./js/ui/app.js",
-  "./js/ui/dom.js",
-  "./js/ui/env.js",
-  "./js/ui/screens.js",
   "./manifest.webmanifest",
   "./styles.css"
 ];

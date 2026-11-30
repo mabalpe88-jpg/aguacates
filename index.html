@@ -34,6 +34,25 @@
   </nav>
   <div id="toast" role="status" aria-live="polite"></div>
   <noscript><p style="padding:24px;font-family:sans-serif">Aguacates necesita JavaScript activado.</p></noscript>
-  <script type="module" src="js/main.js"></script>
+
+  <!-- Vigilante: si la app no arranca, en vez de quedarse en «Cargando…» explica qué pasa. -->
+  <script>
+    (function () {
+      function fail(msg) {
+        if (window.__aguaOk) return;
+        var v = document.getElementById('view');
+        if (v) v.innerHTML = '<div class="page"><p class="empty"><strong>La aplicación no ha podido arrancar.</strong><br>' + msg + '</p></div>';
+      }
+      window.__aguaFail = fail;
+      setTimeout(function () {
+        fail('Tarda demasiado en cargar. Recarga la página (Ctrl+F5). Si sigue igual, comprueba que has subido TODOS los archivos de la carpeta «publicar» (index.html, app.js, sw.js, styles.css, manifest.webmanifest y la carpeta icons).');
+      }, 6000);
+      window.addEventListener('error', function (e) {
+        fail('Error: ' + (e && e.message ? e.message : 'desconocido') + '. Prueba a recargar con Ctrl+F5.');
+      });
+    })();
+  </script>
+  <!-- Script clásico (no «module»): así también funciona al abrir index.html con doble clic. -->
+  <script src="app.js" defer onerror="__aguaFail('No se encuentra el archivo app.js. Sube TODOS los archivos de la carpeta «publicar».')"></script>
 </body>
 </html>
